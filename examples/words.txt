@@ -1,0 +1,9 @@
+# One candidate word per line
+legal
+matter
+agent
+inference
+reason
+proof
+vector
+compute
