@@ -44,6 +44,7 @@ class GoDaddyProvider(AvailabilityProvider):
     @staticmethod
     def _price(payload: dict[str, Any]) -> Price:
         prices = payload.get("prices") or []
+
         def is_one_year(item: object) -> bool:
             if not isinstance(item, dict) or item.get("term") != "YEAR":
                 return False

@@ -16,7 +16,9 @@ def run(coro):
 
 
 def test_cloudflare_provider_parses_batch_results() -> None:
+
     async def scenario():
+
         def handler(request: httpx.Request) -> httpx.Response:
             assert request.method == "POST"
             assert request.url.path.endswith("/registrar/domain-check")
@@ -74,6 +76,7 @@ def test_cloudflare_provider_parses_batch_results() -> None:
 
 
 def test_namecheap_provider_parses_xml_and_premium_prices() -> None:
+
     async def scenario():
         xml = """<?xml version="1.0" encoding="utf-8"?>
         <ApiResponse xmlns="http://api.namecheap.com/xml.response" Status="OK">
@@ -114,7 +117,9 @@ def test_namecheap_provider_parses_xml_and_premium_prices() -> None:
 
 
 def test_godaddy_provider_parses_cents_and_definitive_flag() -> None:
+
     async def scenario():
+
         def handler(request: httpx.Request) -> httpx.Response:
             assert request.url.params["domain"] == "vectorai.dev"
             assert request.url.params["optimizeFor"] == "ACCURACY"
@@ -153,7 +158,9 @@ def test_godaddy_provider_parses_cents_and_definitive_flag() -> None:
 
 
 def test_rdap_provider_treats_404_as_only_possibly_available() -> None:
+
     async def scenario():
+
         def handler(request: httpx.Request) -> httpx.Response:
             if request.url.path.endswith("/domain/unregistered-example-ai.com"):
                 return httpx.Response(404, json={"errorCode": 404})
