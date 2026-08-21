@@ -104,7 +104,6 @@ def score_candidate(word: WordEntry, tld: str, pattern: Pattern) -> Score:
 
     normalized_tld = tld.lower().lstrip(".")
     sld = pattern.build_sld(word.word)
-    domain = f"{sld}.{normalized_tld}"
 
     components: dict[str, float | str | list[str]] = {
         "tld": TLD_BASE.get(normalized_tld, 0.0),
